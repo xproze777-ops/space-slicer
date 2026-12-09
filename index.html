@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>Space Slicer — Космический Срез</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://unpkg.com/@vkontakte/vk-bridge/dist/index.js"></script>
+</head>
+<body>
+<div id="game-container">
+  <canvas id="gc"></canvas>
+  <!-- HUD (две строки в верхней шапке) -->
+  <div id="hud">
+    <div id="hud-row1">
+      <div id="hud-left">
+        <button id="btn-level-restart" title="Рестарт уровня">↺</button>
+        <button id="hud-pause" title="Пауза">⏸</button>
+      </div>
+      <div id="hud-center">
+        <div id="hud-lives">❤❤❤</div>
+        <div id="hud-scr">0</div>
+      </div>
+      <div id="hud-right">
+        <button id="hud-home" title="Выход в меню">🏠</button>
+        <button id="hud-sound" title="Звук">🔊</button>
+      </div>
+    </div>
+    <div id="hud-row2" class="hud-progress">
+      <span id="bp-cur-lvl">1</span>
+      <div id="bp-bar"><div id="bp-bar-fill"></div></div>
+      <span id="bp-next-lvl">2</span>
+    </div>
+  </div>
+
+  <!-- Pause button -->
+  <div id="pause-btn" title="Пауза (Esc/P)">⏸</div>
+  <!-- Start screen -->
+  <div id="start-screen">
+    <h1>SPACE SLICER</h1>
+    <button id="start-btn">ИГРАТЬ</button>
+    <button id="levels-btn">УРОВНИ</button>
+    <button id="leaderboard-btn" class="vk-btn">РЕЙТИНГ</button>
+    <button id="invite-btn" class="vk-btn">ПРИГЛАСИТЬ ДРУГА</button>
+  </div>
+  <!-- Уровни -->
+  <div id="levels-screen" style="display:none">
+    <div id="levels-header">
+      <h2>УРОВНИ</h2>
+      <button id="levels-close" title="В меню">🏠</button>
+    </div>
+    <div id="levels-wrap">
+      <div id="levels-grid"></div>
+    </div>
+    <p id="levels-hint">Открыто уровней: 1</p>
+  </div>
+  <!-- Game Over screen -->
+  <div id="go-screen" style="display:none">
+    <h2>GAME OVER</h2>
+    <p id="go-score">0</p>
+    <button id="restart-btn">ЗАНОВО</button>
+    <button id="skip-btn" class="vk-btn">ПРОПУСТИТЬ УРОВЕНЬ</button>
+    <button id="share-btn" class="vk-btn">ПОДЕЛИТЬСЯ</button>
+    <button id="x2-btn" class="vk-btn">УДВОИТЬ ОЧКИ (x2)</button>
+    <button id="reward-btn" class="vk-btn">ПРОДОЛЖИТЬ ЗА РЕКЛАМУ</button>
+  <!-- Pause overlay -->
+  <div id="pause-screen" style="display:none">
+    <h2>ПАУЗА</h2>
+    <button id="pause-resume-btn">ПРОДОЛЖИТЬ</button>
+    <button id="pause-menu-btn">В МЕНЮ</button>
+  </div>
+</div>
+<script src="shapes.js"></script>
+<script src="game.js"></script>
+<script src="index.js"></script>
+</body>
+</html>

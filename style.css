@@ -1,0 +1,388 @@
+/* ========== SPACE SLICER — Styles ========== */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{
+  width:100%;height:100%;overflow:hidden;
+  background:#08081a;color:#0fc;
+  font-family:'Segoe UI','Arial',sans-serif;
+  user-select:none;-webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:none;-ms-touch-action:none;
+  -webkit-overflow-scrolling:none;
+  overscroll-behavior:none;
+}
+#game-container{
+  position:relative;width:100vw;height:100vh;
+  overflow:hidden;background:#08081a;
+  display:flex;justify-content:center;align-items:center;
+}
+#gc{display:block;touch-action:none}
+/* ── HUD top bar (две строки) ── */
+#hud{
+  position:absolute;top:0;left:0;right:0;width:100%;
+  display:flex;flex-direction:column;
+  padding:6px 10px;box-sizing:border-box;z-index:6;
+  background:linear-gradient(180deg,rgba(0,0,0,0.65),rgba(0,0,0,0));
+  color:#0fc;
+  pointer-events:none;
+}
+/* Первый ряд: кнопки | сердечки+очки | кнопки */
+#hud-row1{
+  display:flex;justify-content:space-between;align-items:center;width:100%;
+}
+#hud-left,#hud-right{
+  position:relative;z-index:20;pointer-events:auto;
+  display:flex;gap:8px;
+}
+#hud-center{
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  pointer-events:none;
+}
+/* Компактные кнопки HUD 34×34 */
+#hud button{
+  width:34px;height:34px;border-radius:50%;
+  background:rgba(0,0,0,0.45);border:1.5px solid #0fc;
+  color:#0fc;font-size:18px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;pointer-events:auto;transition:all .12s;
+  box-shadow:0 0 10px rgba(0,255,204,0.2);
+  text-shadow:none;
+}
+#hud button:active{transform:scale(.9)}
+#hud button:hover{background:#0fc;color:#001;border-color:#0fc;box-shadow:0 0 25px #0fc}
+
+/* сердечки и счёт в центре HUD */
+#hud-lives{
+  display:flex;gap:5px;font-size:clamp(16px,4vw,24px);
+  color:#f44;text-shadow:0 0 10px #f44;
+}
+#hud-scr{
+  font-size:clamp(14px,4vw,20px);color:#ff8;
+  text-shadow:0 0 8px #ff8;
+}
+
+/* Второй ряд: полоса прогресса под центром HUD */
+#hud-row2{
+  display:flex;align-items:center;gap:8px;width:100%;margin-top:6px;
+  pointer-events:none;
+}
+#bp-cur-lvl,#bp-next-lvl{
+  font-size:clamp(14px,4vw,18px);font-weight:900;color:#0fc;
+  text-shadow:0 0 8px #0fc;min-width:16px;text-align:center;
+  pointer-events:auto;
+}
+#bp-bar{
+  position:relative;flex:1;height:8px;background:rgba(0,0,0,0.5);
+  border:2px solid #0fc;border-radius:4px;overflow:hidden;
+  box-shadow:0 0 12px rgba(0,255,204,0.2);
+}
+#bp-bar-fill{
+  position:absolute;top:0;left:0;height:100%;width:0%;
+  background:#0ff;box-shadow:0 0 12px #0ff,0 0 24px #0cc;
+  transition:width 0.18s ease;
+}
+
+/* ── Убираем старые дублирующие угловые кнопки (дублированы в HUD) ── */
+#sound-btn,#home-btn,#pause-btn,#return-btn{display:none !important;}
+/* ── Sound toggle ── */
+#sound-btn{
+  position:absolute;top:8px;right:8px;z-index:6;
+  width:44px;height:44px;border-radius:50%;
+  background:rgba(0,0,0,0.45);border:1.5px solid #0fc;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;cursor:pointer;color:#0fc;
+  box-shadow:0 0 10px rgba(0,255,204,0.3);
+  -webkit-tap-highlight-color:transparent;
+}
+#sound-btn:active{transform:scale(.9)}
+/* ── Home / Menu button ── */
+#home-btn{
+  position:absolute;top:8px;right:60px;z-index:6;
+  width:44px;height:44px;border-radius:50%;
+  background:rgba(0,0,0,0.45);border:1.5px solid #0fc;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;cursor:pointer;color:#0fc;
+  box-shadow:0 0 10px rgba(0,255,204,0.3);
+  -webkit-tap-highlight-color:transparent;
+}
+#home-btn:active{transform:scale(.9)}
+/* ── Return to edge button ── */
+#return-btn{
+  position:absolute;top:8px;left:8px;z-index:6;
+  width:44px;height:44px;border-radius:50%;
+  background:rgba(0,0,0,0.45);border:1.5px solid #0fc;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;cursor:pointer;color:#0fc;
+  box-shadow:0 0 10px rgba(0,255,204,0.3);
+  transition:all .15s;
+  -webkit-tap-highlight-color:transparent;
+}
+#return-btn:hover{background:rgba(0,255,204,0.2);border-color:#afa;color:#afa;box-shadow:0 0 18px #afa}
+#return-btn:active{transform:scale(.9)}
+/* ── Pause button ── */
+#pause-btn{
+  position:absolute;top:8px;left:60px;z-index:6;
+  width:44px;height:44px;border-radius:50%;
+  background:rgba(0,0,0,0.45);border:1.5px solid #0fc;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;cursor:pointer;color:#0fc;
+  box-shadow:0 0 10px rgba(0,255,204,0.3);
+  transition:all .15s;
+  -webkit-tap-highlight-color:transparent;
+}
+#pause-btn:hover{background:rgba(0,255,204,0.2);border-color:#afa;color:#afa;box-shadow:0 0 18px #afa}
+#pause-btn:active{transform:scale(.9)}
+/* ── Pause overlay ── */
+#pause-screen{
+  position:absolute;top:0;left:0;right:0;bottom:0;z-index:15;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  background:rgba(0,0,0,0.55);
+  backdrop-filter:blur(4px) brightness(0.6);
+  gap:16px;
+  padding:20px;
+}
+#pause-screen h2{
+  font-size:clamp(36px,12vw,72px);font-weight:900;
+  color:#0fc;letter-spacing:6px;
+  text-shadow:0 0 20px #0fc,0 0 40px #0fc,0 0 70px #0aa;
+  font-family:'Arial Black','Impact',sans-serif;
+  margin-bottom:10px;user-select:none;
+  text-align:center;
+}
+#pause-screen button{
+  font-size:clamp(20px,6vw,44px);
+  padding:18px 50px;
+  min-width:240px;
+}
+/* ── Overlay screens ── */
+#start-screen,#go-screen{
+  position:absolute;top:0;left:0;right:0;bottom:0;z-index:10;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  background:rgba(0,0,0,0.65);
+  backdrop-filter:blur(6px) brightness(0.7);
+  gap:12px;
+  padding:20px;
+}
+#start-screen h1{
+  font-size:clamp(32px,10vw,80px);font-weight:900;
+  color:#0fc;letter-spacing:8px;
+  text-shadow:0 0 15px #0fc,0 0 35px #0fc,0 0 70px #0aa,0 0 120px #066;
+  font-family:'Arial Black','Impact',sans-serif;
+  margin-bottom:16px;user-select:none;
+  text-align:center;
+}
+#go-screen h2{
+  font-size:clamp(30px,8vw,60px);color:#f44;
+  text-shadow:0 0 20px #f44,0 0 40px #f44,0 0 70px #a00;
+  margin-bottom:8px;user-select:none;
+}
+#go-screen p{
+  font-size:clamp(22px,5vw,44px);color:#ff8;
+  text-shadow:0 0 12px #ff8;margin-bottom:4px;
+}
+#go-screen p::before{content:'СЧЁТ: ';color:#0fc;text-shadow:0 0 8px #0fc}
+button{
+  background:transparent;border:2px solid #0fc;
+  border-radius:12px;color:#0fc;
+  font-size:clamp(18px,5vw,40px);
+  padding:16px 44px;cursor:pointer;font-family:inherit;
+  text-shadow:0 0 8px #0fc;transition:all .12s;
+  box-shadow:0 0 15px rgba(0,255,204,0.2);
+  min-width:200px;
+  -webkit-tap-highlight-color:transparent;
+}
+button:hover{
+  background:#0fc;color:#001;border-color:#0fc;
+  box-shadow:0 0 30px #0fc;
+}
+button:active{transform:scale(.93)}
+/* ── VK secondary buttons ── */
+.vk-btn{
+  border-color:#66f;color:#66f;
+  box-shadow:0 0 12px rgba(102,102,255,0.2);
+  font-size:clamp(15px,4vw,30px);
+  padding:12px 32px;
+  min-width:200px;
+}
+.vk-btn:hover{
+  background:#66f;color:#fff;border-color:#66f;
+  box-shadow:0 0 28px #66f;
+}
+/* ── X2 Score button ── */
+#x2-btn{
+  border-color:#fa0;color:#fa0;
+  box-shadow:0 0 12px rgba(255,170,0,0.3);
+  background:rgba(255,170,0,0.08);
+  font-size:clamp(15px,4vw,30px);
+  padding:12px 32px;
+  min-width:200px;
+}
+#x2-btn:hover{
+  background:#fa0;color:#000;border-color:#fa0;
+  box-shadow:0 0 28px #fa0;
+}
+/* ── Mobile portrait ── */
+@media(max-width:700px),(max-height:700px){
+  #hud{font-size:clamp(10px,3vw,14px);padding:4px 6px}
+  #sound-btn{width:40px;height:40px;font-size:20px}
+  #home-btn{width:40px;height:40px;font-size:20px;top:6px;right:54px}
+  #return-btn{width:40px;height:40px;font-size:20px;top:6px;left:6px}
+  #pause-btn{width:40px;height:40px;font-size:20px;top:6px;left:54px}
+  button{padding:14px 30px;font-size:clamp(16px,5.5vw,24px);min-width:180px}
+  .vk-btn{padding:10px 24px;font-size:clamp(13px,4.5vw,20px);min-width:160px}
+  #start-screen h1{font-size:clamp(26px,9vw,48px);letter-spacing:4px}
+  #go-screen h2{font-size:clamp(24px,7vw,40px)}
+  #go-screen p{font-size:clamp(18px,5vw,32px)}
+}
+/* ── Narrow mobile (< 500px) ── */
+@media(max-width:500px){
+  #hud{font-size:clamp(12px,3.5vw,13px);padding:6px 10px;gap:6px;flex-wrap:wrap;justify-content:center}
+  #sound-btn{width:38px;height:38px;font-size:18px;top:6px;right:6px}
+  #home-btn{width:38px;height:38px;font-size:18px;top:6px;right:52px}
+  #return-btn{width:38px;height:38px;font-size:18px;top:6px;left:6px}
+  #pause-btn{width:38px;height:38px;font-size:18px;top:6px;left:52px}
+}
+@media(max-width:400px){
+  #hud{font-size:clamp(10px,3.5vw,12px);padding:3px 4px}
+  #sound-btn{width:36px;height:36px;font-size:18px;top:4px;right:4px}
+  #home-btn{width:36px;height:36px;font-size:18px;top:4px;right:48px}
+  #return-btn{width:36px;height:36px;font-size:18px;top:4px;left:4px}
+  #pause-btn{width:36px;height:36px;font-size:18px;top:4px;left:48px}
+  button{padding:12px 22px;font-size:clamp(15px,6vw,20px);min-width:150px}
+  .vk-btn{padding:8px 16px;font-size:clamp(12px,5vw,16px);min-width:130px}
+  #start-screen h1{font-size:clamp(22px,8vw,38px)}
+  #go-screen h2{font-size:clamp(20px,6vw,32px)}
+}
+@media(max-height:500px){
+  #start-screen h1{font-size:clamp(20px,6vw,32px);margin-bottom:6px}
+  button{padding:8px 20px;font-size:clamp(12px,4vw,18px);min-width:120px}
+  .vk-btn{padding:6px 14px;font-size:clamp(11px,3.5vw,15px);min-width:100px}
+}
+/* ── Точные перебивающие стили верхнего ряда шапки ── */
+#hud-row1{
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  width: 100% !important;
+}
+#hud button{
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+}
+#hud-lives{
+  display: flex !important;
+  flex-direction: row !important;
+  gap: 3px !important;
+}
+#hud-center{
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  width: 100% !important;
+}
+/* ── Экран выбора уровней ── */
+#levels-screen{
+  position:absolute;top:0;left:0;right:0;bottom:0;z-index:16;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:rgba(0,0,0,0.75);
+  backdrop-filter:blur(6px) brightness(0.7);
+  gap:12px;padding:20px
+}
+#levels-screen h2{
+  font-size:clamp(26px,9vw,52px);font-weight:900;letter-spacing:6px;
+  color:#0fc;
+  text-shadow:0 0 15px #0fc,0 0 35px #0fc,0 0 70px #0aa;
+  margin: 0;text-align:center;user-select:none
+}
+#levels-close{
+  position: absolute;
+  right: 4px;
+  z-index:18;
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  background:rgba(0,0,0,0.45);border:1.5px solid #0fc;
+  color:#0fc;font-size:24px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:all .12s;
+  flex-shrink:0;
+}
+#levels-close:hover{background:#0fc;color:#001;box-shadow:0 0 25px #0fc}
+#levels-close:active{transform:scale(.9)}
+/* ── Шапка модального окна "УРОВНИ" ── */
+#levels-header{
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  margin-bottom: 12px;
+  box-sizing: border-box;
+}
+#levels-wrap{
+  position:relative;width:min(94vw,600px);max-height:min(88vh,760px);
+  overflow-y:auto;display:flex;flex-direction:column;align-items:center;gap:10px;
+  padding:16px 10px;
+  background:rgba(0,0,0,0.35);
+  border:1px solid rgba(0,255,204,0.25);
+  border-radius:16px;
+  box-shadow:0 0 35px rgba(0,255,204,0.15)
+}
+#levels-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(100px,1fr));
+  gap:12px;width:100%;padding-bottom:8px
+}
+.level-btn{
+  height: auto !important;
+  min-height: 82px !important;
+  padding: 10px 6px !important;
+  border:2px solid rgba(0,255,204,0.35);
+  border-radius:14px;
+  background:rgba(0,0,0,0.5);
+  color:#0fc;
+  font-weight:800;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  gap:4px;cursor:pointer;transition:all .12s;text-align:center;outline:none
+}
+.level-btn .level-num{font-size:clamp(18px,4.5vw,24px);line-height:1}
+.level-btn .level-name{font-size:clamp(11px,2.6vw,14px);line-height:1.15;
+  opacity:.9;max-width:88%}
+.level-btn:hover:not(.locked){border-color:#0fc;background:rgba(0,255,204,0.18)}
+.level-btn:active:not(.locked){transform:scale(.94)}
+.level-btn.done{border-color:#0f0;color:#0f0;box-shadow:0 0 20px rgba(0,255,0,0.35)}
+.level-btn.done:hover{background:rgba(0,255,0,0.12)}
+.level-btn.current{border-color:#ffd700;color:#ffd700;
+  background:rgba(255,215,0,0.18);box-shadow:0 0 30px rgba(255,215,0,0.45)}
+.level-btn.current:hover{background:rgba(255,215,0,0.3)}
+.level-btn.locked{border-color:#555;color:#777;background:rgba(0,0,0,0.4);
+  cursor:not-allowed;box-shadow:none}
+.level-btn.locked:hover{border-color:#555;background:rgba(0,0,0,0.4);box-shadow:none}
+.level-btn.locked .level-lock{font-size:clamp(22px,5vw,30px);line-height:1}
+.level-btn.locked .level-name{font-size:clamp(11px,2.6vw,13px);opacity:.7}
+/* Звёзды в карточке уровня */
+.level-stars{ display:flex; gap:3px; line-height:1; }
+.level-stars .star-full{ color:#ffd700; text-shadow:0 0 8px #ffd700; }
+.level-stars .star-empty{ color:#555; }
+#levels-hint{font-size:clamp(12px,3vw,16px);color:#aaa;margin-top:6px}
+/* ── Кнопка пропуска уровня ── */
+#skip-btn{
+  border-color:#f0f;color:#f0f;
+  box-shadow:0 0 12px rgba(255,0,255,0.3);
+  background:rgba(255,0,255,0.08)
+}
+#skip-btn:hover{
+  background:#f0f;color:#fff;border-color:#f0f;
+  box-shadow:0 0 28px #f0f
+}
