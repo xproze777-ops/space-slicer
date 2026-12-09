@@ -1105,7 +1105,7 @@ function triggerLevelComplete() {
 
 function levelUp() {
   levelCompleteBanner = null;
-  level++; score += 500; soundPlay('win');
+  level++; currentLevel = level; score += 500; soundPlay('win');
   buildGrid(); px = 0; py = 0; trail = []; drawing = false;
   buildSilhouetteMask(); // маска силуэта нового уровня
   bonusCrystal = null; crystalTimer = 0; // сброс кристалла на новом уровне
