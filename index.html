@@ -6,6 +6,11 @@
 <title>Space Slicer — Космический Срез</title>
 <link rel="stylesheet" href="style.css">
 <script src="https://unpkg.com/@vkontakte/vk-bridge/dist/index.js"></script>
+<script>
+  if (window.vkBridge) {
+    window.vkBridge.send('VKWebAppInit').catch(() => {});
+  }
+</script>
 </head>
 <body>
 <div id="game-container">
