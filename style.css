@@ -340,11 +340,20 @@ button:active{transform:scale(.93)}
   box-shadow:0 0 35px rgba(0,255,204,0.15)
 }
 #levels-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(100px,1fr));
-  gap:12px;width:100%;padding-bottom:8px
+  display:grid !important;
+  grid-template-columns:repeat(3, 1fr) !important;
+  gap:10px !important;
+  width:100% !important;
+  max-width:460px !important;
+  margin:0 auto !important;
+  box-sizing:border-box !important;
+  overflow-x:hidden !important;
+  padding-bottom:8px
 }
 .level-btn{
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
   height: auto !important;
   min-height: 82px !important;
   padding: 10px 6px !important;
